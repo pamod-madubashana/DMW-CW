@@ -15,28 +15,31 @@ require_once 'auth.php';
     <link rel="stylesheet" href="/DMW-CW/assets/css/style.css">
 </head>
 <body>
-    <header>
+    <header class="glass">
         <div class="container">
-            <nav class="navbar">
-                <div class="logo">📚 BookHaven</div>
-                <ul class="nav-links">
-                    <li><a href="index.php">Home</a></li>
-                    <li><a href="books.php">Books</a></li>
-                    <li><a href="services.php">Services</a></li>
-                    <li><a href="about.php">About</a></li>
-                    <li><a href="contact.php">Contact</a></li>
-                    
-                    <?php if (isLoggedIn()): ?>
-                        <li><a href="my_reservations.php">My Reservations</a></li>
-                        <?php if (getCurrentUserRole() === 'ADMIN'): ?>
-                            <li><a href="admin/">Admin Dashboard</a></li>
+            <nav class="nav">
+                <div class="nav__inner">
+                    <a href="index.php" class="nav__brand">📚 BookHaven</a>
+                    <button class="nav__toggle" aria-label="Toggle navigation">☰</button>
+                    <ul class="nav__links">
+                        <li><a href="index.php">Home</a></li>
+                        <li><a href="books.php">Books</a></li>
+                        <li><a href="services.php">Services</a></li>
+                        <li><a href="about.php">About</a></li>
+                        <li><a href="contact.php">Contact</a></li>
+                        
+                        <?php if (isLoggedIn()): ?>
+                            <li><a href="my_reservations.php">My Reservations</a></li>
+                            <?php if (getCurrentUserRole() === 'ADMIN'): ?>
+                                <li><a href="admin/">Admin Dashboard</a></li>
+                            <?php endif; ?>
+                            <li><a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION['name']); ?>)</a></li>
+                        <?php else: ?>
+                            <li><a href="login.php">Login</a></li>
+                            <li><a href="register.php">Register</a></li>
                         <?php endif; ?>
-                        <li><a href="logout.php">Logout (<?php echo $_SESSION['name']; ?>)</a></li>
-                    <?php else: ?>
-                        <li><a href="login.php">Login</a></li>
-                        <li><a href="register.php">Register</a></li>
-                    <?php endif; ?>
-                </ul>
+                    </ul>
+                </div>
             </nav>
         </div>
     </header>

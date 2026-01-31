@@ -1,6 +1,6 @@
     </main>
     
-    <footer>
+    <footer class="glass">
         <div class="container">
             <p>&copy; <?php echo date('Y'); ?> BookHaven Library Management System. All rights reserved.</p>
             <p>Contact us: info@bookhaven-library.com | Phone: (123) 456-7890</p>

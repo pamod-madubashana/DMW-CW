@@ -308,3 +308,101 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
+
+// Mobile Navigation Toggle
+function initMobileNav() {
+    const navToggle = document.querySelector('.nav__toggle');
+    const navLinks = document.querySelector('.nav__links');
+    
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                navLinks.classList.remove('active');
+                navToggle.textContent = '☰';
+            }
+        });
+        
+        // Close menu when resizing to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                navLinks.classList.remove('active');
+                navToggle.textContent = '☰';
+            }
+        });
+    }
+}
+
+// Toast Notification System
+function showToast(message, type = 'info', duration = 5000) {
+    // Remove existing toasts
+    const existingToasts = document.querySelectorAll('.toast');
+    existingToasts.forEach(toast => toast.remove());
+    
+    // Create toast element
+    const toast = document.createElement('div');
+    toast.className = `toast toast--${type}`;
+    toast.innerHTML = `
+        <div class="toast__content">
+            <span class="toast__message">${message}</span>
+            <button class="toast__close" aria-label="Close">×</button>
+        </div>
+    `;
+    
+    // Add to document
+    document.body.appendChild(toast);
+    
+    // Trigger entrance animation
+    setTimeout(() => {
+        toast.classList.add('toast--visible');
+    }, 10);
+    
+    // Auto dismiss
+    if (duration > 0) {
+        setTimeout(() => {
+            hideToast(toast);
+        }, duration);
+    }
+    
+    // Close button handler
+    const closeBtn = toast.querySelector('.toast__close');
+    closeBtn.addEventListener('click', () => {
+        hideToast(toast);
+    });
+    
+    return toast;
+}
+
+function hideToast(toast) {
+    toast.classList.remove('toast--visible');
+    setTimeout(() => {
+        if (toast.parentNode) {
+            toast.parentNode.removeChild(toast);
+        }
+    }, 300);
+}
+
+// Initialize components when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    initMobileNav();
+    
+    // Auto-show toasts for alert messages
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(alert => {
+        const message = alert.textContent.trim();
+        if (message) {
+            let type = 'info';
+            if (alert.classList.contains('alert-success')) type = 'success';
+            if (alert.classList.contains('alert-error')) type = 'error';
+            if (alert.classList.contains('alert-warning')) type = 'warning';
+            
+            showToast(message, type, 4000);
+            alert.style.display = 'none'; // Hide original alert
+        }
+    });
+});
