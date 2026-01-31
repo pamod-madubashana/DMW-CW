@@ -48,9 +48,9 @@ $current_page = basename($_SERVER['PHP_SELF'], '.php');
                         <!-- Right-aligned auth section -->
                         <li class="nav__auth">
                             <?php if (isLoggedIn()): ?>
-                                <a href="logout.php" class="btn btn-outline btn-sm">Logout (<?php echo htmlspecialchars($_SESSION['name']); ?>)</a>
+                                <a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION['name']); ?>)</a>
                             <?php else: ?>
-                                <a href="login.php" class="btn btn-primary btn-sm">Login</a>
+                                <a href="login.php">Login</a>
                             <?php endif; ?>
                         </li>
                     </ul>
