@@ -303,6 +303,13 @@ header {
     will-change: transform, box-shadow;
 }
 
+.nav__links a.active {
+    color: white;
+    background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    transform: translateY(-2px);
+}
+
 /* Auth button styling */
 .nav__auth {
     margin-left: auto;

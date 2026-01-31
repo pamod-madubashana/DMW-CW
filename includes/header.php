@@ -4,6 +4,9 @@
  * Contains the common header and navigation for all pages
  */
 require_once 'auth.php';
+
+// Determine current page for active navigation
+$current_page = basename($_SERVER['PHP_SELF'], '.php');
 ?>
 
 <!DOCTYPE html>
@@ -29,16 +32,16 @@ require_once 'auth.php';
                     <a href="index.php" class="nav__brand">📚 BookHaven</a>
                     <button class="nav__toggle" aria-label="Toggle navigation">☰</button>
                     <ul class="nav__links">
-                        <li><a href="index.php">Home</a></li>
-                        <li><a href="books.php">Books</a></li>
-                        <li><a href="services.php">Services</a></li>
-                        <li><a href="about.php">About</a></li>
-                        <li><a href="contact.php">Contact</a></li>
+                        <li><a href="index.php" class="<?php echo ($current_page == 'index') ? 'active' : ''; ?>">Home</a></li>
+                        <li><a href="books.php" class="<?php echo ($current_page == 'books') ? 'active' : ''; ?>">Books</a></li>
+                        <li><a href="services.php" class="<?php echo ($current_page == 'services') ? 'active' : ''; ?>">Services</a></li>
+                        <li><a href="about.php" class="<?php echo ($current_page == 'about') ? 'active' : ''; ?>">About</a></li>
+                        <li><a href="contact.php" class="<?php echo ($current_page == 'contact') ? 'active' : ''; ?>">Contact</a></li>
                         
                         <?php if (isLoggedIn()): ?>
-                            <li><a href="my_reservations.php">My Reservations</a></li>
+                            <li><a href="my_reservations.php" class="<?php echo ($current_page == 'my_reservations') ? 'active' : ''; ?>">My Reservations</a></li>
                             <?php if (getCurrentUserRole() === 'ADMIN'): ?>
-                                <li><a href="admin/">Admin Dashboard</a></li>
+                                <li><a href="admin/" class="<?php echo (strpos($_SERVER['REQUEST_URI'], '/admin/') !== false) ? 'active' : ''; ?>">Admin Dashboard</a></li>
                             <?php endif; ?>
                         <?php endif; ?>
                         
