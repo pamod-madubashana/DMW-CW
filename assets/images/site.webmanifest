@@ -1,0 +1,21 @@
+{
+  "name": "BookHaven Library",
+  "short_name": "BookHaven",
+  "start_url": "/DMW-CW/",
+  "display": "standalone",
+  "background_color": "#0F1220",
+  "theme_color": "#6D5BFF",
+  "description": "BookHaven Library web app",
+  "icons": [
+    {
+      "src": "/DMW-CW/assets/images/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/DMW-CW/assets/images/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
