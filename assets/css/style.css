@@ -102,12 +102,30 @@ body {
     transition: all var(--transition-slow);
 }
 
-/* Page transition effect */
-body.page-transitioning {
-    opacity: 0.7;
-    transform: scale(0.98);
-    filter: blur(2px);
-    pointer-events: none;
+/* Page transition */
+body {
+  opacity: 0;
+  transform: scale(1);
+  filter: blur(0px);
+  transition: all 220ms ease;
+}
+
+body.page-ready {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+}
+
+body.page-leave {
+  opacity: 0;
+  transform: scale(0.98);
+  filter: blur(1px);
+  transition: all 250ms ease-in-out;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
 }
 
 /* Floating gradient blobs */

@@ -387,32 +387,43 @@ function hideToast(toast) {
     }, 300);
 }
 
-// Page transition effects
-function initPageTransitions() {
-    // Add loading state to all navigation links
-    document.querySelectorAll('a[href]:not([target="_blank"]):not([href^="#"])').forEach(link => {
-        link.addEventListener('click', function(e) {
-            // Don't intercept external links or special cases
-            if (this.hostname !== window.location.hostname || 
-                this.pathname === window.location.pathname) {
-                return;
-            }
-            
-            // Add loading class to body
-            document.body.classList.add('page-transitioning');
-            
-            // Small delay to show transition
-            setTimeout(() => {
-                window.location.href = this.href;
-            }, 150);
-        });
-    });
-}
+(function () {
+  // Fade in when page is ready
+  window.addEventListener("DOMContentLoaded", function () {
+    document.body.classList.add("page-ready");
+  });
+
+  // Fade out before navigating
+  document.addEventListener("click", function (e) {
+    const a = e.target.closest("a");
+    if (!a) return;
+
+    const href = a.getAttribute("href");
+    if (!href) return;
+
+    // ignore: new tab, downloads, hash links, JS links, external links
+    if (a.target === "_blank") return;
+    if (href.startsWith("#")) return;
+    if (href.startsWith("javascript:")) return;
+    if (a.hasAttribute("download")) return;
+    if (href.startsWith("http") && !href.startsWith(location.origin)) return;
+
+    // allow ctrl/cmd click
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+
+    e.preventDefault();
+    document.body.classList.remove("page-ready");
+    document.body.classList.add("page-leave");
+
+    setTimeout(function () {
+      window.location.href = href;
+    }, 200);
+  });
+})();
 
 // Initialize components when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
     initMobileNav();
-    initPageTransitions();
     
     // Auto-show toasts for alert messages
     const alerts = document.querySelectorAll('.alert');
