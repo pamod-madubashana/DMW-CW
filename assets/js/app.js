@@ -387,9 +387,32 @@ function hideToast(toast) {
     }, 300);
 }
 
+// Page transition effects
+function initPageTransitions() {
+    // Add loading state to all navigation links
+    document.querySelectorAll('a[href]:not([target="_blank"]):not([href^="#"])').forEach(link => {
+        link.addEventListener('click', function(e) {
+            // Don't intercept external links or special cases
+            if (this.hostname !== window.location.hostname || 
+                this.pathname === window.location.pathname) {
+                return;
+            }
+            
+            // Add loading class to body
+            document.body.classList.add('page-transitioning');
+            
+            // Small delay to show transition
+            setTimeout(() => {
+                window.location.href = this.href;
+            }, 150);
+        });
+    });
+}
+
 // Initialize components when DOM is loaded
 document.addEventListener('DOMContentLoaded', function() {
     initMobileNav();
+    initPageTransitions();
     
     // Auto-show toasts for alert messages
     const alerts = document.querySelectorAll('.alert');

@@ -33,10 +33,16 @@ require_once 'auth.php';
                             <?php if (getCurrentUserRole() === 'ADMIN'): ?>
                                 <li><a href="admin/">Admin Dashboard</a></li>
                             <?php endif; ?>
-                            <li><a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION['name']); ?>)</a></li>
-                        <?php else: ?>
-                            <li><a href="login.php">Login</a></li>
                         <?php endif; ?>
+                        
+                        <!-- Right-aligned auth section -->
+                        <li class="nav__auth">
+                            <?php if (isLoggedIn()): ?>
+                                <a href="logout.php" class="btn btn-outline btn-sm">Logout (<?php echo htmlspecialchars($_SESSION['name']); ?>)</a>
+                            <?php else: ?>
+                                <a href="login.php" class="btn btn-primary btn-sm">Login</a>
+                            <?php endif; ?>
+                        </li>
                     </ul>
                 </div>
             </nav>

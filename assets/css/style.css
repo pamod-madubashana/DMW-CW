@@ -99,7 +99,15 @@ body {
     color: var(--glass-text);
     position: relative;
     overflow-x: hidden;
-    transition: background-color var(--transition-normal);
+    transition: all var(--transition-slow);
+}
+
+/* Page transition effect */
+body.page-transitioning {
+    opacity: 0.7;
+    transform: scale(0.98);
+    filter: blur(2px);
+    pointer-events: none;
 }
 
 /* Floating gradient blobs */
@@ -227,6 +235,7 @@ header {
     z-index: 100;
     padding: var(--spacing-4) 0;
     margin-bottom: var(--spacing-8);
+    transition: all var(--transition-normal);
 }
 
 .nav {
@@ -234,6 +243,7 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: var(--spacing-3) var(--spacing-6);
+    transition: all var(--transition-normal);
 }
 
 .nav__inner {
@@ -260,6 +270,8 @@ header {
     display: flex;
     list-style: none;
     gap: var(--spacing-6);
+    transition: all var(--transition-normal);
+    align-items: center;
 }
 
 .nav__links a {
@@ -267,9 +279,22 @@ header {
     text-decoration: none;
     padding: var(--spacing-2) var(--spacing-4);
     border-radius: var(--radius-full);
-    transition: all var(--transition-normal);
+    transition: all var(--transition-slow);
     position: relative;
     overflow: hidden;
+    will-change: transform, box-shadow;
+}
+
+/* Auth button styling */
+.nav__auth {
+    margin-left: auto;
+}
+
+.nav__auth .btn {
+    padding: var(--spacing-2) var(--spacing-4);
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-normal);
+    will-change: transform, box-shadow;
 }
 
 .nav__links a::before {
@@ -281,23 +306,33 @@ header {
     bottom: 0;
     background: linear-gradient(45deg, var(--primary), var(--secondary));
     opacity: 0;
-    transition: all var(--transition-normal);
+    transition: all var(--transition-slow);
     z-index: -1;
     border-radius: inherit;
     transform: scale(0.8);
+    will-change: transform, opacity;
 }
 
 .nav__links a:hover,
 .nav__links a:focus {
     color: white;
+    transform: translateY(-4px);
+    box-shadow: 
+        0 8px 25px rgba(99, 102, 241, 0.4),
+        0 0 30px rgba(99, 102, 241, 0.2);
+}
+
+.nav__auth .btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+    box-shadow: 
+        var(--shadow-lg),
+        0 0 20px currentColor;
 }
 
 .nav__links a:hover::before,
 .nav__links a:focus::before {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1.05);
 }
 
 .nav__toggle {
@@ -324,11 +359,24 @@ header {
         padding: var(--spacing-6);
         gap: var(--spacing-4);
         clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-        transition: clip-path var(--transition-normal);
+        transition: all var(--transition-slow);
+        will-change: clip-path;
     }
     
     .nav__links.active {
         clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    .nav__auth {
+        margin-left: 0;
+        margin-top: var(--spacing-4);
+        width: 100%;
+    }
+    
+    .nav__auth .btn {
+        width: 100%;
+        justify-content: center;
     }
     
     .nav__toggle {
@@ -1508,6 +1556,18 @@ footer {
 .text-center { 
     text-align: center; 
     transition: all var(--transition-fast);
+}
+
+/* Button size variants */
+.btn-sm {
+    padding: var(--spacing-1) var(--spacing-3);
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-normal);
+}
+
+.btn-sm:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
 }
 .text-left { 
     text-align: left; 
