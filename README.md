@@ -1,5 +1,3 @@
-# BookHaven Library Management System
-
 <div align="center">
   <h1>📚 BookHaven Library</h1>
   <img src="assets/images/icon.png" alt="BookHaven Library Icon" width="128" height="128" />
