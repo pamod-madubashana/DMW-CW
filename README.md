@@ -1,5 +1,11 @@
 # BookHaven Library Management System
 
+<div align="center">
+  <h1>📚 BookHaven Library</h1>
+  <img src="assets/images/icon.png" alt="BookHaven Library Icon" width="128" height="128" />
+  <p><em>Your gateway to knowledge, imagination, and endless possibilities</em></p>
+</div>
+
 A comprehensive library management system built with HTML, CSS, JavaScript, PHP, and MySQL. The system allows users to browse, search, and reserve books, request new books, and manage their reservations. Administrators can manage books, reservations, and book requests.
 
 ## Features
@@ -141,6 +147,11 @@ The system uses the following tables:
 ### Assets
 - `assets/css/style.css`: All styling
 - `assets/js/app.js`: JavaScript functionality
+- `assets/images/icon.png`: Main application icon (192x192 pixels)
+- `assets/images/favicon-16x16.png`: 16x16 favicon
+- `assets/images/favicon-32x32.png`: 32x32 favicon
+- `assets/images/apple-touch-icon.png`: 180x180 Apple touch icon
+- `assets/images/site.webmanifest`: Web app manifest for PWA support
 
 ## Customization
 

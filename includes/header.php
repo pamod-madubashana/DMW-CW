@@ -12,6 +12,13 @@ require_once 'auth.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo isset($page_title) ? $page_title . ' - ' : ''; ?>BookHaven Library</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/DMW-CW/assets/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/DMW-CW/assets/images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/DMW-CW/assets/images/apple-touch-icon.png">
+    <link rel="manifest" href="/DMW-CW/assets/images/site.webmanifest">
+    
     <link rel="stylesheet" href="/DMW-CW/assets/css/style.css">
 </head>
 <body>
